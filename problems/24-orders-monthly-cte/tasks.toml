@@ -1,0 +1,16 @@
+[problem24-init]
+description = "Create the problem database and load schema/data"
+run = """
+#!/usr/bin/env bash
+set -euo pipefail
+if ! docker compose exec -T db psql -U postgres -d postgres -Atc "SELECT 1 FROM pg_database WHERE datname = '24-orders-monthly-cte'" | grep -q 1; then
+  docker compose exec -T db psql -U postgres -d postgres -v ON_ERROR_STOP=1 -c 'CREATE DATABASE "24-orders-monthly-cte"'
+fi
+docker compose exec -T db psql -U postgres -d "24-orders-monthly-cte" -v ON_ERROR_STOP=1 < problems/24-orders-monthly-cte/init/01_schema_and_data.sql
+"""
+
+[problem24-run]
+description = "Run the slow query against the problem database"
+run = """
+docker compose exec -T db psql -U postgres -d "24-orders-monthly-cte" -v ON_ERROR_STOP=1 < problems/24-orders-monthly-cte/slow_query.sql
+"""
