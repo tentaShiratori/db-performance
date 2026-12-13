@@ -3,4 +3,11 @@ includes = [
   "problems/1-orders-customer-index/tasks.toml",
   "problems/4-events-composite-index-order/tasks.toml",
   "problems/5-articles-deep-offset/tasks.toml",
+  "problems/7-users-lower-email-lookup/tasks.toml",
+  "problems/8-orders-stale-statistics/tasks.toml",
+  "problems/9-posts-n-plus-one/tasks.toml",
+  "problems/10-products-like-substring/tasks.toml",
+  "problems/11-jobs-queue-partial-index/tasks.toml",
+  "problems/12-access-logs-retention-delete/tasks.toml",
+  "problems/13-accounts-transfer-deadlock/tasks.toml",
 ]
