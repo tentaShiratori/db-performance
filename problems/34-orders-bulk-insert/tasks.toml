@@ -1,0 +1,20 @@
+[problem34-init]
+description = "Create the problem database and load schema/data"
+run = """
+#!/usr/bin/env bash
+set -euo pipefail
+if ! docker compose exec -T db psql -U postgres -d postgres -Atc "SELECT 1 FROM pg_database WHERE datname = '34-orders-bulk-insert'" | grep -q 1; then
+  docker compose exec -T db psql -U postgres -d postgres -v ON_ERROR_STOP=1 -c 'CREATE DATABASE "34-orders-bulk-insert"'
+fi
+docker compose exec -T db psql -U postgres -d "34-orders-bulk-insert" -v ON_ERROR_STOP=1 < problems/34-orders-bulk-insert/init/01_schema_and_data.sql
+"""
+
+[problem34-run]
+description = "Run the Go program against the problem database"
+tools = { go = "1.25" }
+run = """
+#!/usr/bin/env bash
+set -euo pipefail
+cd problems/34-orders-bulk-insert
+go run .
+"""
