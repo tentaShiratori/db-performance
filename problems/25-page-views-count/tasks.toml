@@ -1,0 +1,16 @@
+[problem25-init]
+description = "Create the problem database and load schema/data"
+run = """
+#!/usr/bin/env bash
+set -euo pipefail
+if ! docker compose exec -T db psql -U postgres -d postgres -Atc "SELECT 1 FROM pg_database WHERE datname = '25-page-views-count'" | grep -q 1; then
+  docker compose exec -T db psql -U postgres -d postgres -v ON_ERROR_STOP=1 -c 'CREATE DATABASE "25-page-views-count"'
+fi
+docker compose exec -T db psql -U postgres -d "25-page-views-count" -v ON_ERROR_STOP=1 < problems/25-page-views-count/init/01_schema_and_data.sql
+"""
+
+[problem25-run]
+description = "Run the slow query against the problem database"
+run = """
+docker compose exec -T db psql -U postgres -d "25-page-views-count" -v ON_ERROR_STOP=1 < problems/25-page-views-count/slow_query.sql
+"""
